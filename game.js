@@ -4,7 +4,7 @@ const studio=$("studio"),intro=$("intro"),game=$("game"),bar=$("loadbar"),loadte
 setTimeout(()=>{studio.classList.add("hidden");intro.classList.remove("hidden");startLoading()},1900);
 let ready=false,load=0;
 function startLoading(){const timer=setInterval(()=>{load=Math.min(100,load+1);bar.style.width=load+"%";loadtext.textContent=`LOADING THE CITY · ${load}%`;if(load>=100){clearInterval(timer);ready=true;$("startNow").style.display="inline-block";loadtext.textContent="CITY READY · ENTER WHEN READY"}},200)}
-$("startNow").onclick=()=>{intro.classList.add("hidden");game.classList.remove("hidden");init()};
+$("startNow").onclick=()=>{intro.classList.add("hidden");game.classList.remove("hidden");try{init()}catch(err){console.error("AFTERLIFE startup error:",err);$("fatalMessage").textContent="The 3D engine failed to start: "+(err?.message||"unknown error")+". Check your internet connection, then reload.";$("fatalError").classList.remove("hidden")}};
 let scene,camera,renderer,player,clock3,keys={},moving=false,paused=false,worldObjects=[],pedestrians=[],cars=[],gang=[],cash=2500,rep=0,mission=0,elapsed=0,toastTimer;
 let health=100,ammo=24,vehicle=null,shots=0,missionStage=0,saveTimer=0;
 const mapCanvas=$("map"),mctx=mapCanvas.getContext("2d");
